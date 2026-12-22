@@ -8,7 +8,9 @@ export function nomePais(codigo: string, locale = "pt-BR") {
   return new Intl.DisplayNames([locale], { type: "region" }).of(codigo) ?? codigo;
 }
 
-export const LISTA_PAISES = CODIGOS_PAIS.map((codigo) => ({ codigo, nome: nomePais(codigo) })).sort((a, b) => {
+export type OpcaoPais = { codigo: CodigoPais; nome: string };
+
+export const LISTA_PAISES: OpcaoPais[] = CODIGOS_PAIS.map((codigo) => ({ codigo, nome: nomePais(codigo) })).sort((a, b) => {
   if (a.codigo === "BR") return -1;
   if (b.codigo === "BR") return 1;
   return a.nome.localeCompare(b.nome, "pt-BR");

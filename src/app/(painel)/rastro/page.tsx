@@ -5,6 +5,7 @@ import { FileiraFontes } from "@/components/fontes-rastro";
 import { configOferta } from "@/lib/config";
 import { db } from "@/lib/db";
 import { fontesLigadas, NOME_FONTE } from "@/lib/rastro";
+import { LISTA_PAISES } from "@/lib/paises";
 
 export const metadata = { title: "Rastro" };
 
@@ -39,7 +40,7 @@ export default async function Rastro() {
           .
         </div>
       )}
-      <BuscaRastro />
+        <BuscaRastro paises={LISTA_PAISES} />
     </>
   );
 }

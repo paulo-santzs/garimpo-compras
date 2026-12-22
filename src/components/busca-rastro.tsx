@@ -8,7 +8,7 @@ import { useFormStatus } from "react-dom";
 import { adicionarLugar, buscarNoRastro } from "@/acoes/operacao";
 import { IconeFonte } from "@/components/fontes-rastro";
 import { Mascote } from "@/components/mascote";
-import { LISTA_PAISES } from "@/lib/paises";
+import type { OpcaoPais } from "@/lib/paises";
 import { normalizarNumero } from "@/lib/telefone";
 import type { Lugar } from "@/lib/rastro";
 import { classificarSite, temSiteProprio } from "@/lib/site";
@@ -48,7 +48,7 @@ function Carregando() {
   );
 }
 
-export function BuscaRastro() {
+export function BuscaRastro({ paises }: { paises: OpcaoPais[] }) {
   const [estado, buscar] = useActionState(buscarNoRastro, null);
   const [modo, setModo] = useState<"tipo" | "nome">("tipo");
   const [cidade, setCidade] = useState("");
@@ -77,7 +77,7 @@ export function BuscaRastro() {
             <Globe className="h-4 w-4 shrink-0 text-tinta-3" />
             <span className="sr-only">País</span>
             <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} className="h-12 min-w-0 w-full bg-transparent text-[15px] outline-none">
-              {LISTA_PAISES.map((p) => <option key={p.codigo} value={p.codigo}>{p.nome}</option>)}
+              {paises.map((p) => <option key={p.codigo} value={p.codigo}>{p.nome}</option>)}
             </select>
           </label>
           <div className="sm:col-span-2 xl:col-span-3"><Buscar /></div>
